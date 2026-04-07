@@ -1,0 +1,33 @@
+id: hospital-er-triage
+name: Hospital ER Triage Environment
+description: AI environment for managing hospital emergency room patients with triage, infection control, and resource constraints.
+
+entry_point: env.environment:HospitalEnv
+
+observation_space:
+  type: dict
+  description: Current hospital state including waiting, active, and treated patients
+
+action_space:
+  type: list
+  description: Actions per patient
+  actions:
+    - treat_now
+    - wait
+    - send_home
+    - isolate_patient
+
+tasks:
+  - id: easy
+    description: Few patients, focus on severity
+  - id: medium
+    description: More patients, includes infection and waiting time
+  - id: hard
+    description: Many patients, limited doctors, emergencies
+
+reward:
+  type: float
+  range: [-1, 1]
+
+episode:
+  max_steps: 20
